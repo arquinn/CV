@@ -3,9 +3,9 @@ TEX = $(wildcard *.tex)
 
 .PHONY: all clean
 
-all: Andrew_Quinn_CV.pdf 
+all: Andi_Quinn_CV.pdf amazon_cv.pdf
 
-Andrew_Quinn_CV.pdf: CV.pdf
+Andi_Quinn_CV.pdf: CV.pdf
 	mv $^ $@
 
 %.pdf: %.tex

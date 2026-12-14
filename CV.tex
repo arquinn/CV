@@ -56,7 +56,7 @@
 
 %% Header Information
 % name
-\title{andrew quinn}
+\title{andi quinn}
 \author{Assistant Professor\\Computer Science \& Engineering\\ University of California, Santa Cruz}
 % address
 \def \addr {Office \#365, Engineering \#2\\1156 High Street\\Santa Cruz, CA 95064}
@@ -97,6 +97,10 @@
 %insights from across systems, programming languages, software
 %engineering, and computer architecture.
 
+\textit{Note: I am a transwoman.  There are many past publications, social media posts,
+and online services that still list my contributions on their sites using my
+``dead name'': Andrew Quinn.}
+
 %***************************************************************************************************%
 % Education Section %
 %***************************************************************************************************%
@@ -105,7 +109,8 @@
   Michigan}{Ph.D., Computer Science and Engineering\\Thesis:
   Data-Centric Execution Inspection}
 \quadItem{Ann Arbor, MI}{(Sep 2015--May 2017)}{University of Michigan}{M.S.,
-  Computer Science and Engineering}
+  Computer Science and Engineering\\Thesis: JetStream: Cluster-scale
+  Parallelization of Information Flow Queries}
 \quadItem{Granville, OH}{(Aug 2010--May 2014)}{Denison University}{B.S.,
   Computer Science and B.A., Mathematics\\ Honors: \textit{summa cum
     laude}, Phi Beta Kappa, Deans List}
@@ -116,15 +121,14 @@
 %***************************************************************************************************%
 \section{Awards \& Funding}
 \begin{smenumerate}
+\item \trio{NSF Career Award}{``Effective and Efficient Post-Mortem Execution Analysis''}{(2025)}
+\item \trio{UC Santa Cruz Excellence in Teaching Award}{}{(2023)}
 \item \trio{ISSTA Distinguished Artifact Award}{``GPUHarbor''}{(2023)}
 \item \trio{ASPLOS Distinguished Paper Award}{``MC Mutants''}{(2023)}
 \item \trio{ASPLOS Distinguished Artifact Award}{``MC Mutants''}{(2023)}
 \item \trio{Meta}{Finalist for Silent Data Corruptions at Scale}{(2022)}
 \item \trio{Google Gift}{Co-author of ``Towards Fuzzing for Production Bugs''.}{(2021)}
 \item \trio{IEEE Micro Top Pick Honorable Mention}{``Agamotto''}{(2021)}
-%\item \trio{OSDI Student Travel Grant}{}{(2018)}
-%\item \trio{SOSP Student Travel Grant}{}{(2017)}
-  %\item \trio{OSDI Student Travel Grant}{}{(2016)}
 \item \trio{Microsoft Research Fellowship}{}{(2017)}
 \item \trio{National Science Foundation Graduate Student Research
   Fellowship}{}{(2017)}
@@ -143,93 +147,154 @@
 %***************************************************************************************************
 \section{Peer-reviewed Conference Publications}
 \begin{smenumerate}
-\item \paper{Reese Levine, Mingun Cho, Devon McKee, \textbf{Andrew Quinn}, and
+
+\item \paper{Tim Goodwin, Lindsey Kuper, and \textbf{Andi Quinn}}{\emph{Testing Custom Control Planes without the Cluster}.  In Proceedings of the Thirty-Second ACM
+  Symposium on Operating Systems Principles (SOSP). September 2026.}{}\
+
+
+
+\item \paper{Yile Gu, Ian Neal, Jiexiao Xu, Shaun Christopher Lee, Ayman Said,
+  Musa Haydar, Jaco Van Geffen, Rohan Kadekodi, \textbf{Andi Quinn}, and Baris
+  Kasikci}{\emph{Scalable and Accurate Application-Level Crash-Consistency
+  Testing via Representative Testing}.  In Proceedings of the Fortieth ACM
+  SIGPLAN International Conference on Object-Oriented Programming Systems,
+  Languages, and Applications (OOPSLA). November 2025.}{}\
+
+\item \paper{Yusheng Zheng, Tong Yu, Yiwei Yang, Yanpeng Hu, Xiaozheng Lai, Dan
+  Williams, and \textbf{Andi Quinn}}{\emph{Extending Applications Safely and
+  Efficiently}.  In Proceedings of the Nineteenth Usenix Symposium on Operating
+  Systems Design and Implementation (OSDI).  July 2025.}{Acceptance Rate:
+  $53/327=16\%$}\
+
+\item \paper{Reese Levine, Mingun Cho, Devon McKee, \textbf{Andi Quinn}, and
   Tyler Sorensen}{\emph{GPUHarbor: Testing GPU Memory Consistency At Large
   (Experience Paper)}.  In Proceedings of the Thirty-Second ACM SIGSOFT
   International Symposium on Software Testing and Analysis (ISSTA). July
-  2023.}{Acceptance Rate: $117/406=28.8\%$}\
+  2023.}{Acceptance Rate: $117/406=29\%$}\
   \item \paper{Reese Levine, Tianhao Guo, Mingun Cho, Allen Baker, Raph Levien,
-    David Neto, \textbf{Andrew Quinn}, and Tyler Sorensen}{\emph{MC Mutants:
+    David Neto, \textbf{Andi Quinn}, and Tyler Sorensen}{\emph{MC Mutants:
     Evaluating and Improving Testing for Memory Consistency Specifications}. In
     Proceedings of the Twenty-Eighth International Conference on Architectural
     Support for Programming Languages and Operating Systems (ASPLOS). March
     2023.}{Acceptance Rate: $126/600=21\%$}
-  \item \paper{Gefei Zuo, Jiacheng Ma, \textbf{Andrew Quinn}, and Baris
+  \item \paper{Gefei Zuo, Jiacheng Ma, \textbf{Andi Quinn}, and Baris
     Kasikci}{\emph{Vidi: Record Replay for Reconfigurable Hardware}. In
     Proceedings of the Twenty-Eighth International Conference on Architectural
     Support for Programming Languages and Operating Systems (ASPLOS). March
     2023.}{Acceptance Rate: $126/600=21\%$}
-  \item \paper{\textbf{Andrew Quinn}, Michael Cafarella, Jason Flinn, and Baris
+  \item \paper{\textbf{Andi Quinn}, Michael Cafarella, Jason Flinn, and Baris
     Kasikci}{\emph{Debugging the OmniTable Way}.  In Proceedings of the 2022
     USENIX Symposium on Operating Systems Design and Implementation (OSDI).
-    July 2022.}{Acceptance Rate: $49/253=19.4\%$}
+    July 2022.}{Acceptance Rate: $49/253=19\%$}
   \item \paper{Jiacheng Ma, Gefei Zuo, Kevin Loughlin, Haoyang Zhang,
-    \textbf{Andrew Quinn}, and Baris Kasikci}{\emph{Debugging in the Brave New
+    \textbf{Andi Quinn}, and Baris Kasikci}{\emph{Debugging in the Brave New
     World of Reconfigurable Hardware}. In Proceedings of the Twenty-Seventh
     International Conference on Architectural Support for Programming Languages
     and Operating Systems (ASPLOS). February 2022.}{Acceptance Rate:
-    $80/397=20.1\%$}
-  \item \paper{Gefei Zuo, Jiacheng Ma, \textbf{Andrew Quinn}, Pramod
+    $80/397=20\%$}
+  \item \paper{Gefei Zuo, Jiacheng Ma, \textbf{Andi Quinn}, Pramod
     Bhatotia, Pedro Fonseca, and Baris Kasikci}{\emph{Reproducing
     Production Failures with Execution Reconstruction}. In Proceedings
     of the 42\textsuperscript{nd} ACM SIGPLAN Conference on
     Programming Language Design and Implementation. June
-    2021.}{Acceptance Rate: $87/320=27.2\%$}
-  \item \paper{Ian Neal, \textbf{Andrew Quinn}, and Baris
+    2021.}{Acceptance Rate: $87/320=27\%$}
+  \item \paper{Ian Neal, \textbf{Andi Quinn}, and Baris
     Kasikci}{\emph{Hippocrates: Healing Persistent Memory Bugs Without
     Doing Any Harm}. In the Proceedings of the Twenty-Sixth
     International Conference on Architectural Support for Programming
     Languages and Operating Systems (ASPLOS). April 2021.}{Acceptance
-    Rate: $75/398=18.8\%$}
-  \item \paper{Ian Neal, Ben Reeves, Ben Stoler, \textbf{Andrew Quinn}, Youngjin Kwon,
+    Rate: $75/398=19\%$}
+  \item \paper{Ian Neal, Ben Reeves, Ben Stoler, \textbf{Andi Quinn}, Youngjin Kwon,
     Simon Peter and Baris Kasikci}{\emph{Agamotto: How Persistent is your
     Persistent Memory Application?}.  In Proceedings of the 2020 USENIX
     Symposium on Operating Systems Design and Implementation (OSDI).  November
-    2020.}{Acceptance Rate: $70/398=17.6\%$}
-  \item \paper{\textbf{Andrew Quinn}, Jason Flinn, and Michael Cafarella}{
+    2020.}{Acceptance Rate: $70/398=18\%$}
+  \item \paper{\textbf{Andi Quinn}, Jason Flinn, and Michael Cafarella}{
     \emph{Sledgehammer: Cluster-fueled Debugging}.  In Proceedings of the 2018
     USENIX Symposium on Operating Systems Design and Implementation (OSDI).
-    October 2018.}{Acceptance Rate: $47/264 = 17.8\%$}
-  \item \paper{\textbf{Andrew Quinn}, David Devecsery, Peter M. Chen and Jason
+    October 2018.}{Acceptance Rate: $47/264 = 18\%$}
+  \item \paper{\textbf{Andi Quinn}, David Devecsery, Peter M. Chen and Jason
     Flinn}{\emph{JetStream: Cluster-scale Parallelization of Information
     Flow Queries}.  In Proceedings of the 2016 USENIX Symposium on
     Operating Systems Design and Implementation (OSDI). November
-    2016.}{Acceptance Rate: $47/267=17.6\%$}
+    2016.}{Acceptance Rate: $47/267=18\%$}
 \end{smenumerate}
 
 \section{Peer-reviewed Workshop Publications}
 \begin{smenumerate}
-  \item \paper{Matt Furlong, \textbf{Andrew Quinn}, and Jason Flinn}
-    {\emph{The case for Determinism on the Edge}.  In 2nd USENIX
-      Workshop on Hot Topics in Edge Computing (HotEdge).  July
-      2019.}{Acceptance Rate: $22/39=56\%$}
-  \item \paper{\textbf{Andrew Quinn}, Michael Cafarella, and Jason
-    Flinn}{\emph{You can't debug what you can't see: Expanding
-    observability with the OmniTable}. In Proceedings of the Workshop
-    on Hot Topics in Operating Systems (HotOS).  May 2019.}{Acceptance
-    Rate: $30/125=24\%$}
+
+\item \paper{Yusheng Zheng, Tong Yu, Yiwei Yang, \textbf{Andi
+    Quinn}}{\emph{wBPF: Efficient Edge-Case Observability for CXL Pooling
+  Systems via eBPF}.  In Proceedings of the 3rd Workshop on Challenges and
+  Opportunities of Efficient and Performant Storage Systems.  April
+  2025}{Acceptance Rate: $12/13=92\%$}
+
+\item \paper{Yiwei Yang, Tong Yu, Yusheng Zheng, \textbf{Andi
+    Quinn}}{\emph{eGPU: Extending eBPF Programmability and Observability to
+  GPUs}. In Proceedings of the Fourth Workshop on Heterogeneous Composable and
+  Disaggregated Systems (HCDS). April 2025}{Acceptance Rate: $12/13=92\%$}
+
+\item \paper{Yusheng Zheng, Yiwei Yang, Maolin Chen, \textbf{Andi
+    Quinn}}{\emph{Kgent: Kernel Extensions Large Language Model Agent}. In
+  Proceedings of the second ACM SIGCOMM Workshop on eBPF and Kernel
+  Extensions. August 2024}{Acceptance Rate: $12/22=55\%$}
+
+\item \paper{Eugene Chou, Leo Conrad-Shah, Austen Barker, \textbf{Andi Quinn},
+  Ethan L. Miller, and Darrell Long}{\emph{Lethe: Secure Deletion by
+  Addition}. In Proceedings of the 3rd Workshop on Challenges and Opportunities
+  of Efficient and Performant Storage Systems.  May 2023}{Acceptance Rate: $5/9=56\%$}
+
+\item \paper{Tim Goodwin, \textbf{Andi Quinn}, Lindsey Kuper} {\emph{What goes
+  wrong in serverless runtimes? A survey of bugs in Knative Serving}.  In
+  Proceedings of the 1st Workshop on SErverless Systems, Applications and
+  MEthodologies (SESAME).  May 2023.}{Acceptance Rate: $12/20=60\%$}
+
+\item \paper{Matt Furlong, \textbf{Andi Quinn}, and Jason Flinn}
+  {\emph{The case for Determinism on the Edge}.  In 2nd USENIX
+    Workshop on Hot Topics in Edge Computing (HotEdge).  July
+    2019.}{Acceptance Rate: $22/39=56\%$}
+
+\item \paper{\textbf{Andi Quinn}, Michael Cafarella, and Jason
+  Flinn}{\emph{You can't debug what you can't see: Expanding
+  observability with the OmniTable}. In Proceedings of the Workshop
+  on Hot Topics in Operating Systems (HotOS).  May 2019.}{Acceptance
+  Rate: $30/125=24\%$}
 \end{smenumerate}
 
 
 %**************************************************************************************************
 % Presentations
 %***************************************************************************************************
-\section{Talks}
+%\section{Talks}
+%\begin{smenumerate}
+%\item\trio{Data-Centric Debugging or: How I learned to stop worrying
+%  and use `Big-Data' Techniques to Diagnose Software
+%  Bugs}{Berkeley/Stanford/UCSC Cloud Workshop}{(May 2022)}
+%\item\trio{You can't debug what you can't see: Expanding Observability
+%  with the OmniTable}{Workshop on Hot Topics in Operating Systems
+%  (HotOS)}{(May 2019)}
+%\item\trio{Sledgehammer: Cluster-fueled Debugging}{USENIX Symposium on
+%  Operating Systems Design and Implementation (OSDI)}{(Oct 2018)}
+%\item\trio{JetStream: Cluster-Scale Parallelization of Information
+%  Flow Queries}{USENIX Symposium on Operating Systems Design and
+%  Implementation (OSDI)}{(Nov 2016)}
+%\item\trio{Power Management for Malleable Job Scheduling}{Denison
+%  University department of Math and Computer Science FaST talk}{(Apr
+%  2014)}
+%\end{smenumerate}
+
+%**************************************************************************************************
+% Professional Service
+%***************************************************************************************************
+\section{Open Source Software}
+%\subsubsection*{Professional}
 \begin{smenumerate}
-\item\trio{Data-Centric Debugging or: How I learned to stop worrying
-  and use `Big-Data' Techniques to Diagnose Software
-  Bugs}{Berkeley/Stanford/UCSC Cloud Workshop}{(May 2022)}
-\item\trio{You can't debug what you can't see: Expanding Observability
-  with the OmniTable}{Workshop on Hot Topics in Operating Systems
-  (HotOS)}{(May 2019)}
-\item\trio{Sledgehammer: Cluster-fueled Debugging}{USENIX Symposium on
-  Operating Systems Design and Implementation (OSDI)}{(Oct 2018)}
-\item\trio{JetStream: Cluster-Scale Parallelization of Information
-  Flow Queries}{USENIX Symposium on Operating Systems Design and
-  Implementation (OSDI)}{(Nov 2016)}
-\item\trio{Power Management for Malleable Job Scheduling}{Denison
-  University department of Math and Computer Science FaST talk}{(Apr
-  2014)}
+\item\trio{\href{https://github.com/eunomia-bpf/bpftime}{bpftime}}{A tool for userspace eBPF}{1.1k stars}
+\item\trio{\href{https://github.com/eunomia-bpf/GPTtrace}{GPTtrace}}{A tool for generating eBPF programs using natural language.}{252 stars}
+\item\trio{\href{https://github.com/eunomia-bpf/Agentsight}{Agentsight}}{A tool for tracing and understanding AI Agents.}{78 stars}
+\item\trio{\href{https://github.com/SlugLab/CXLMemSim}{CXLMemSim}}{A tool for understanding CXL overheads on software systems.}{166 stars}
+\item\trio{\href{https://github.com/fzakaria/sqlelf/}{Sqlelf}}{A tool for analyzing elf files using SQL}{260 stars}
+
 \end{smenumerate}
 
 
@@ -239,10 +304,13 @@
 \section{Service}
 %\subsubsection*{Professional}
 \begin{smenumerate}
-%\item\trio{External Review Committee Member}{Architectural Support for
-%  Programming Languages and Operating Systems (ASPLOS)}{(2022)}
-\item\trio{ASPLOS}{External Review Committee Member}{(2021), (2022)}
-\item\trio{Eurosys}{Program Committee Member}{(2022)}
+\item\trio{SIGOPS}{Information Director}{(2023--2025)}
+\item\trio{OSDI}{Program Committee Member}{(2025)}
+\item\trio{SYSTOR}{Program Committee Member}{(2025)}
+\item\trio{USENIX ATC}{Program Committee Member}{(2024)}
+\item\trio{SOSP}{Program Committee Member}{(2023, 2024, 2025)}
+\item\trio{ASPLOS}{External Review Committee Member}{(2021, 2022)}
+\item\trio{Eurosys}{Program Committee Member}{(2023, 2024)}
 \item\trio{PLDI Student Research Competition}{Program Committee Member}{(2022)}
 \item\trio{SOSP}{Mentorship chair}{(2021)}
 \item\trio{SOSP}{AMA Moderator}{(2021)}
@@ -265,8 +333,9 @@
 
 \section{Teaching}
 \begin{smenumerate}
-\item Fall 2022, Fall 2023. UC Santa Cruz. CSE 231---Advanced Operating Systems
-\item Spring 2022. UC Santa Cruz. CSE 130---Introduction to Computer Systems
+\item F22, F23, W24. S25. UC Santa Cruz. CSE 231---Advanced Operating Systems.
+\item S22, W23, F24. Winter 2025. UC Santa Cruz. CSE 130---Introduction to Computer Systems.
+\item S24. UC Santa Cruz. CSE 134---Embedded Operating Systems.
 \end{smenumerate}
 
 %**************************************************************************************************
