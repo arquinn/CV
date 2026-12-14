@@ -9,11 +9,54 @@
 %***************************************************************************************************%
 % Header Section %
 %***************************************************************************************************%
-% define packages used
-\usepackage{CV}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[explicit]{titlesec}
+\usepackage[margin=1in]{geometry}
+\usepackage{calc}
+\usepackage{xspace}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+
+\makeatletter
+\def\@maketitle{%
+  {\centering
+    {\huge \lowercase{\textsc{\@title}}}\par\smallskip
+    \textbf{Asst.\ Professor}, CSE at UC Santa Cruz
+    \enspace\&\enspace \textbf{Research Scientist}, Meta\par\smallskip
+    \noindent\makebox[\linewidth][s]{%
+      \hypersetup{urlcolor=gray!70!black}%
+      \faPhone\enspace\phone\hfill
+      \faEnvelope\enspace\email\hfill
+      \faGlobe\enspace\website
+    }\par
+  }
+}
+\makeatother
+
+\newenvironment{smenumerate}
+  {\begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt, parsep=0pt, label=\arabic*.]}
+  {\end{enumerate}}
+
+\newenvironment{publicationlist}
+  {\begin{smenumerate}\setlength{\itemsep}{1pt}\interlinepenalty=10000\relax}
+  {\end{smenumerate}}
+
+\hypersetup{colorlinks=true, urlcolor=gray}
+\raggedbottom
+
+\titleformat{\section}{\Large\scshape}{}{0pt}
+  {\noindent\rlap{\raisebox{11pt}[0pt][0pt]{\rule{\linewidth}{0.8pt}}}\lowercase{#1}}
+\titleformat{\subsection}{\large\scshape\lowercase}{}{0pt}{#1}
+\titleformat{\paragraph}[runin]{\scshape\lowercase}{}{0pt}{#1.}
 
 %need to set this in here (this doesn't look good on regular docs, so it isn't in the sty)
-\titlespacing*{\section}{0pt}{3pt}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
 \setlength{\tabcolsep}{0pt}
 \newcommand{\reitem}[2]{
@@ -27,21 +70,15 @@
 }
 
 
-\newcommand{\sidebyside}[2]{
-  %\fbox{
-  \begin{minipage}[t]{.75\textwidth}
-    \raggedright{}
+\newcommand{\sidebyside}[2]{%
+  \begin{minipage}[t]{.76\linewidth}
+    \raggedright
     #2
-  \end{minipage}
-  %}
-  %\hfill
-  %\fbox{
-  \hspace{.01\textwidth}
-    \begin{minipage}[t]{.205\textwidth}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.23\linewidth}
     \raggedleft
     #1
-  \end{minipage}
-%}
+  \end{minipage}%
 }
 
 \newcommand{\quadItem}[4]{\reitem{\emph{#1}\\#2}{\textbf{#3}\\#4}}
@@ -57,11 +94,8 @@
 %% Header Information
 % name
 \title{andi quinn}
-\author{Assistant Professor\\Computer Science \& Engineering\\ University of California, Santa Cruz}
-% address
-\def \addr {Office \#365, Engineering \#2\\1156 High Street\\Santa Cruz, CA 95064}
 % phone number
-\def \phone {1.630.453.1899}
+\def \phone {\href{tel:+16304531900}{(630) 453-1900}}
 % email
 \def \email {\href{mailto:aquinn1@ucsc.edu}{aquinn1@ucsc.edu}}
 \def \website {\href{https://arquinn.github.io}{arquinn.github.io}}
@@ -73,47 +107,29 @@
 \setlength{\parskip}{3pt}
 
 
-\begin{tabular}[t]{l}
-  \addr
-\end{tabular}
-\hfill
-\begin{tabular}[t]{r}
-  Phone: \phone\\
-  Email: \email\\
-  Web: \website
-\end{tabular}
-
-%\vspace{0.1in}}
-
 %***************************************************************************************************%
 % Introduction Section %
 %***************************************************************************************************%
-%\section{Research Interests}
-%My research aims to make it easier for developers to build correct and
-%efficient software systems.  I propose techniques and systems that
-%change the way developers debug their software, build tools that
-%automatically find bugs, and perform taxonomies of the bugs we see in
-%software that use emerging hardware platforms.  My work builds on
-%insights from across systems, programming languages, software
-%engineering, and computer architecture.
+\section{Profile}
+I am an assistant professor of computer science at UC Santa Cruz and a Research Scientist at Meta.  My work makes computer systems fundamentally more reliable through new techniques, abstractions, and tools.  Recently, my lab has empowered AI agents to take over these tasks, by building new guardrails for agent-generated extensions (\textsc{bpftime} and \textsc{gpu\_ext}) and new testing tools tailored to work well with agents (\textsc{Kamera}).  My work builds on insights from across systems, programming languages, software engineering, and computer architecture.
 
-\textit{Note: I am a transwoman.  There are many past publications, social media posts,
+\textit{I am a trans woman.  There are many past publications, social media posts,
 and online services that still list my contributions on their sites using my
-``dead name'': Andrew Quinn.}
+``dead name''.}
 
 %***************************************************************************************************%
 % Education Section %
 %***************************************************************************************************%
 \section{Education}
-\quadItem{Ann Arbor, MI}{(Sep 2015--Dec 2021)}{University of
+\quadItem{Ann Arbor, MI}{Sep 2015--Dec 2021}{University of
   Michigan}{Ph.D., Computer Science and Engineering\\Thesis:
   Data-Centric Execution Inspection}
-\quadItem{Ann Arbor, MI}{(Sep 2015--May 2017)}{University of Michigan}{M.S.,
+\quadItem{Ann Arbor, MI}{Sep 2015--May 2017}{University of Michigan}{M.S.,
   Computer Science and Engineering\\Thesis: JetStream: Cluster-scale
   Parallelization of Information Flow Queries}
-\quadItem{Granville, OH}{(Aug 2010--May 2014)}{Denison University}{B.S.,
+\quadItem{Granville, OH}{Aug 2010--May 2014}{Denison University}{B.S.,
   Computer Science and B.A., Mathematics\\ Honors: \textit{summa cum
-    laude}, Phi Beta Kappa, Deans List}
+    laude}, Phi Beta Kappa, Dean's List}
 
 
 %***************************************************************************************************%
@@ -121,21 +137,20 @@ and online services that still list my contributions on their sites using my
 %***************************************************************************************************%
 \section{Awards \& Funding}
 \begin{smenumerate}
-\item \trio{NSF Career Award}{``Effective and Efficient Post-Mortem Execution Analysis''}{(2025)}
-\item \trio{UC Santa Cruz Excellence in Teaching Award}{}{(2023)}
-\item \trio{ISSTA Distinguished Artifact Award}{``GPUHarbor''}{(2023)}
-\item \trio{ASPLOS Distinguished Paper Award}{``MC Mutants''}{(2023)}
-\item \trio{ASPLOS Distinguished Artifact Award}{``MC Mutants''}{(2023)}
-\item \trio{Meta}{Finalist for Silent Data Corruptions at Scale}{(2022)}
-\item \trio{Google Gift}{Co-author of ``Towards Fuzzing for Production Bugs''.}{(2021)}
-\item \trio{IEEE Micro Top Pick Honorable Mention}{``Agamotto''}{(2021)}
-\item \trio{Microsoft Research Fellowship}{}{(2017)}
-\item \trio{National Science Foundation Graduate Student Research
-  Fellowship}{}{(2017)}
-\item \trio{John L. Gilpatrick Mathematics Award, Denison University}{Awarded to
-  the most outstanding senior major in the Math and CS department}{(2014)}
-\item \trio{Ted Barclay Top Five Student Athlete, Denison University}{Awarded to
-  the top five student athletes at Denison University based on GPA.}{(2014)}
+\item \trio{NSF Career Award}{``Effective and Efficient Post-Mortem Execution Analysis''}{2025}
+\item \trio{UC Santa Cruz Excellence in Teaching Award}{}{2023}
+\item \trio{ISSTA Distinguished Artifact Award}{``GPUHarbor''}{2023}
+\item \trio{ASPLOS Distinguished Paper Award}{``MC Mutants''}{2023}
+\item \trio{ASPLOS Distinguished Artifact Award}{``MC Mutants''}{2023}
+\item \trio{Meta}{Finalist for Silent Data Corruptions at Scale}{2022}
+\item \trio{Google Gift}{Co-author of ``Towards Fuzzing for Production Bugs''.}{2021}
+\item \trio{IEEE Micro Top Pick Honorable Mention}{``Agamotto''}{2021}
+\item \trio{Microsoft Research Fellowship}{}{2017}
+\item \reitem{2017}{\textbf{National Science Foundation Graduate Student Research Fellowship}.}
+\item \trio{John L. Gilpatrick Mathematics Award, Denison University}{\newline Awarded to
+  the most outstanding senior major in the Math and CS department}{2014}
+\item \trio{Ted Barclay Top Five Student Athlete, Denison University}{\newline Awarded to
+  the top five student athletes at Denison University based on GPA.}{2014}
 \end{smenumerate}
 
 %\section{Funding}
@@ -146,25 +161,38 @@ and online services that still list my contributions on their sites using my
 % Publications
 %***************************************************************************************************
 \section{Peer-reviewed Conference Publications}
-\begin{smenumerate}
+\begin{publicationlist}
+
+\item \paper{Yusheng Zheng, Tong Yu, Yiwei Yang, Minghui Jiang, Xiangyu Gao,
+  Jianchang Su, Wenan Mao, Wei Zhang, Dan Williams, and \textbf{Andi Quinn}}
+  {\emph{Safe and Programmable OS-Level GPU Resource Management with eBPF}.
+  To appear in the Proceedings of the Thirty-Second ACM International
+  Conference on Architectural Support for Programming Languages and Operating
+  Systems (ASPLOS). April 2027.}{}\
+
+\item \paper{Yusheng Zheng, Zhengjie Ji, Weichen Tao, Hao Sun, Wei Zhang,
+  Dan Williams, and \textbf{Andi Quinn}}{\emph{BPF-Ext: Safely Extending the
+  eBPF Compilation Pipeline with Native Operations}. In Proceedings of the
+  2026 ACM SIGOPS Annual Technical Conference (ATC). November 2026.}{}\
 
 \item \paper{Tim Goodwin, Lindsey Kuper, and \textbf{Andi Quinn}}{\emph{Testing Custom Control Planes without the Cluster}.  In Proceedings of the Thirty-Second ACM
   Symposium on Operating Systems Principles (SOSP). September 2026.}{}\
 
-
-
-\item \paper{Yile Gu, Ian Neal, Jiexiao Xu, Shaun Christopher Lee, Ayman Said,
-  Musa Haydar, Jaco Van Geffen, Rohan Kadekodi, \textbf{Andi Quinn}, and Baris
-  Kasikci}{\emph{Scalable and Accurate Application-Level Crash-Consistency
-  Testing via Representative Testing}.  In Proceedings of the Fortieth ACM
-  SIGPLAN International Conference on Object-Oriented Programming Systems,
-  Languages, and Applications (OOPSLA). November 2025.}{}\
+\item \paper{Achilles Benetopoulos, Peter Alvaro, \textbf{Andi Quinn}, and
+  Robert Soule}{\emph{Yield Not Thy Core}. In Proceedings of the Twenty-First
+  European Conference on Computer Systems (EuroSys). April 2026.}{}\
 
 \item \paper{Yusheng Zheng, Tong Yu, Yiwei Yang, Yanpeng Hu, Xiaozheng Lai, Dan
   Williams, and \textbf{Andi Quinn}}{\emph{Extending Applications Safely and
   Efficiently}.  In Proceedings of the Nineteenth Usenix Symposium on Operating
   Systems Design and Implementation (OSDI).  July 2025.}{Acceptance Rate:
   $53/327=16\%$}\
+
+\item \paper{Yile Gu, Ian Neal, Jiexiao Xu, Shaun Christopher Lee, Ayman Said,
+  Musa Haydar, Jacob Van Geffen, Rohan Kadekodi, \textbf{Andi Quinn}, and Baris
+  Kasikci}{\emph{Scalable and Accurate Application-Level Crash-Consistency
+  Testing via Representative Testing}. In Proceedings of the ACM on
+  Programming Languages, Vol.~9, No.~OOPSLA1. April 2025.}{}
 
 \item \paper{Reese Levine, Mingun Cho, Devon McKee, \textbf{Andi Quinn}, and
   Tyler Sorensen}{\emph{GPUHarbor: Testing GPU Memory Consistency At Large
@@ -193,8 +221,8 @@ and online services that still list my contributions on their sites using my
     and Operating Systems (ASPLOS). February 2022.}{Acceptance Rate:
     $80/397=20\%$}
   \item \paper{Gefei Zuo, Jiacheng Ma, \textbf{Andi Quinn}, Pramod
-    Bhatotia, Pedro Fonseca, and Baris Kasikci}{\emph{Reproducing
-    Production Failures with Execution Reconstruction}. In Proceedings
+    Bhatotia, Pedro Fonseca, and Baris Kasikci}{\emph{Execution Reconstruction:
+    Harnessing Failure Reoccurrences for Failure Reproduction}. In Proceedings
     of the 42\textsuperscript{nd} ACM SIGPLAN Conference on
     Programming Language Design and Implementation. June
     2021.}{Acceptance Rate: $87/320=27\%$}
@@ -218,21 +246,66 @@ and online services that still list my contributions on their sites using my
     Flow Queries}.  In Proceedings of the 2016 USENIX Symposium on
     Operating Systems Design and Implementation (OSDI). November
     2016.}{Acceptance Rate: $47/267=18\%$}
-\end{smenumerate}
+\end{publicationlist}
 
 \section{Peer-reviewed Workshop Publications}
-\begin{smenumerate}
+\begin{publicationlist}
+
+\item \paper{Yusheng Zheng, Chaokun Chang, Yu Mao, Tianyuan Wu, Yuxi Huang,
+  Tao Ma, Wenan Mao, Shuyi Cheng, \textbf{Andi Quinn}, and Wei Wang}
+  {\emph{AgentPProf: Semantic Profiler for AI Agents}. In the Second Workshop on
+  Operating Systems Design for AI Agents (AgenticOS) at SOSP. September 2026.}{}
+
+\item \paper{Yusheng Zheng, Zhengjie Ji, Weichen Tao, Xiangyu Gao, Jianchang
+  Su, Wei Zhang, \textbf{Andi Quinn}, and Dan Williams}{\emph{Characterizing
+  and Bridging the Diagnostic Gap in eBPF Verifier Rejections}. In Proceedings
+  of the Fourth Workshop on eBPF and Kernel Extensions at SOSP. September
+  2026.}{}
+
+\item \paper{Yiwei Yang, Qi Zhou, Yusheng Zheng, Tong Yu, and \textbf{Andi
+  Quinn}}{\emph{hetGPU: Pushing pooling into heterogeneous GPU Domain}. In
+  Proceedings of the Fifth Workshop on Heterogeneous Composable and
+  Disaggregated Systems (HCDS). March 2026.}{}
+
+\item \paper{Yusheng Zheng, Jiakun Fan, Quanzhi Fu, Yiwei Yang, Wei Zhang,
+  and \textbf{Andi Quinn}}{\emph{AgentCgroup: Understanding and Controlling OS
+  Resources of AI Agents}. In the First Workshop on Operating Systems Design
+  for AI Agents (AgenticOS) at ASPLOS. March 2026.}{}
+
+\item \paper{Yusheng Zheng, Yiwei Yang, Wei Zhang, and \textbf{Andi Quinn}}
+  {\emph{ACRFence: Preventing Semantic Rollback Attacks in Agent
+  Checkpoint-Restore}. In the First Workshop on Co-Design for Agentic and
+  Multimodal AI (CoDAIM) at ASPLOS. March 2026.}{}
+
+\item \paper{Yusheng Zheng, Yanpeng Hu, Wei Zhang, and \textbf{Andi Quinn}}
+  {\emph{Towards Agentic OS: An LLM Agent Framework for Linux Schedulers}.
+  In the Workshop on ML for Systems at NeurIPS. December 2025.}{}
+
+\item \paper{Tim Goodwin, Esteban Ramos, \textbf{Andi Quinn}, and Lindsey
+  Kuper}{\emph{Monolift: Automating Distribution With the Tools You Have at
+  Home}. In Proceedings of the Thirteenth Workshop on Programming Languages
+  and Operating Systems (PLOS). October 2025.}{}
+
+\item \paper{Yusheng Zheng, Yanpeng Hu, Tong Yu, and \textbf{Andi Quinn}}
+  {\emph{AgentSight: System-Level Observability for AI Agents Using eBPF}.
+  In Proceedings of the Fourth Workshop on Practical Adoption Challenges of
+  ML for Systems (PACMI). October 2025.}{}
+
+\item \paper{Zheng Cao, Xuhang He, Yanpeng Hu, Yusheng Zheng, Yiwei Yang,
+  Jianchang Su, Wei Zhang, and \textbf{Andi Quinn}}{\emph{ChainIO: Bridging
+  Disk and Network Domains with eBPF}. In Proceedings of the Third Workshop
+  on eBPF and Kernel Extensions at SIGCOMM. September 2025.}{}
 
 \item \paper{Yusheng Zheng, Tong Yu, Yiwei Yang, \textbf{Andi
     Quinn}}{\emph{wBPF: Efficient Edge-Case Observability for CXL Pooling
-  Systems via eBPF}.  In Proceedings of the 3rd Workshop on Challenges and
-  Opportunities of Efficient and Performant Storage Systems.  April
-  2025}{Acceptance Rate: $12/13=92\%$}
+  Systems via eBPF}. In Proceedings of the Fourth Workshop on Heterogeneous
+  Composable and Disaggregated Systems (HCDS). March 2025.}{Acceptance Rate:
+  $12/13=92\%$}
 
 \item \paper{Yiwei Yang, Tong Yu, Yusheng Zheng, \textbf{Andi
     Quinn}}{\emph{eGPU: Extending eBPF Programmability and Observability to
   GPUs}. In Proceedings of the Fourth Workshop on Heterogeneous Composable and
-  Disaggregated Systems (HCDS). April 2025}{Acceptance Rate: $12/13=92\%$}
+  Disaggregated Systems (HCDS). March 2025.}{Acceptance Rate: $12/13=92\%$}
 
 \item \paper{Yusheng Zheng, Yiwei Yang, Maolin Chen, \textbf{Andi
     Quinn}}{\emph{Kgent: Kernel Extensions Large Language Model Agent}. In
@@ -249,6 +322,11 @@ and online services that still list my contributions on their sites using my
   Proceedings of the 1st Workshop on SErverless Systems, Applications and
   MEthodologies (SESAME).  May 2023.}{Acceptance Rate: $12/20=60\%$}
 
+\item \paper{Yiwei Yang, Pooneh Safayenikoo, Jiacheng Ma, Tanvir Ahmed Khan,
+  and \textbf{Andi Quinn}}{\emph{CXLMemSim: A pure software simulated CXL.mem
+  for performance characterization}. In the Fifth Young Architects Workshop
+  (YArch) at ASPLOS. March 2023.}{}
+
 \item \paper{Matt Furlong, \textbf{Andi Quinn}, and Jason Flinn}
   {\emph{The case for Determinism on the Edge}.  In 2nd USENIX
     Workshop on Hot Topics in Edge Computing (HotEdge).  July
@@ -259,7 +337,7 @@ and online services that still list my contributions on their sites using my
   observability with the OmniTable}. In Proceedings of the Workshop
   on Hot Topics in Operating Systems (HotOS).  May 2019.}{Acceptance
   Rate: $30/125=24\%$}
-\end{smenumerate}
+\end{publicationlist}
 
 
 %**************************************************************************************************
@@ -286,14 +364,14 @@ and online services that still list my contributions on their sites using my
 %**************************************************************************************************
 % Professional Service
 %***************************************************************************************************
-\section{Open Source Software}
+\section{Selected Open Source Software}
 %\subsubsection*{Professional}
 \begin{smenumerate}
-\item\trio{\href{https://github.com/eunomia-bpf/bpftime}{bpftime}}{A tool for userspace eBPF}{1.1k stars}
-\item\trio{\href{https://github.com/eunomia-bpf/GPTtrace}{GPTtrace}}{A tool for generating eBPF programs using natural language.}{252 stars}
-\item\trio{\href{https://github.com/eunomia-bpf/Agentsight}{Agentsight}}{A tool for tracing and understanding AI Agents.}{78 stars}
-\item\trio{\href{https://github.com/SlugLab/CXLMemSim}{CXLMemSim}}{A tool for understanding CXL overheads on software systems.}{166 stars}
-\item\trio{\href{https://github.com/fzakaria/sqlelf/}{Sqlelf}}{A tool for analyzing elf files using SQL}{260 stars}
+\item \textbf{\href{https://github.com/eunomia-bpf/bpftime}{bpftime}}. A tool for userspace eBPF.
+\item \textbf{\href{https://github.com/eunomia-bpf/GPTtrace}{GPTtrace}}. A tool for generating eBPF programs using natural language.
+\item \textbf{\href{https://github.com/eunomia-bpf/Agentsight}{AgentSight}}. A tool for tracing and understanding AI agents.
+\item \textbf{\href{https://github.com/SlugLab/CXLMemSim}{CXLMemSim}}. A tool for understanding CXL overheads on software systems.
+\item \textbf{\href{https://github.com/fzakaria/sqlelf/}{sqlelf}}. A tool for analyzing ELF files using SQL.
 
 \end{smenumerate}
 
@@ -301,22 +379,26 @@ and online services that still list my contributions on their sites using my
 %**************************************************************************************************
 % Professional Service
 %***************************************************************************************************
-\section{Service}
-%\subsubsection*{Professional}
+\section{Program Committees}
 \begin{smenumerate}
-\item\trio{SIGOPS}{Information Director}{(2023--2025)}
-\item\trio{OSDI}{Program Committee Member}{(2025)}
-\item\trio{SYSTOR}{Program Committee Member}{(2025)}
-\item\trio{USENIX ATC}{Program Committee Member}{(2024)}
-\item\trio{SOSP}{Program Committee Member}{(2023, 2024, 2025)}
-\item\trio{ASPLOS}{External Review Committee Member}{(2021, 2022)}
-\item\trio{Eurosys}{Program Committee Member}{(2023, 2024)}
-\item\trio{PLDI Student Research Competition}{Program Committee Member}{(2022)}
-\item\trio{SOSP}{Mentorship chair}{(2021)}
-\item\trio{SOSP}{AMA Moderator}{(2021)}
-\item\trio{Discover Engineering}{University of Michigan, Ann Arbor, MI}{(Aug 2019)}
-\item\trio{Techie Club}{Georgian Heights Elementary, Columbus, OH}{(Aug 2014--Aug 2015)}
-\item\trio{A Call to College}{Newark Elementary Schools, Newark, OH}{(Sep 2012--Dec 2013)}
+\item\sidebyside{2025, 2026, 2027}{\textbf{OSDI}}
+\item\sidebyside{2023, 2024, 2025, 2026}{\textbf{SOSP}}
+\item\sidebyside{2026}{\textbf{FAST}}
+\item\sidebyside{2025}{\textbf{SYSTOR}}
+\item\sidebyside{2024}{\textbf{USENIX ATC}}
+\item\sidebyside{2023, 2024}{\textbf{EuroSys}}
+\item\trio{ASPLOS}{External Review Committee Member}{2021, 2022}
+\item\sidebyside{2022}{\textbf{PLDI Student Research Competition}}
+\end{smenumerate}
+
+\section{Service}
+\begin{smenumerate}
+\item\trio{SIGOPS}{Information Director}{2023--2026}
+\item\trio{SOSP}{Mentorship Chair}{2021}
+\item\trio{SOSP}{AMA Moderator}{2021}
+\item\trio{Discover Engineering}{University of Michigan, Ann Arbor, MI}{2019}
+\item\trio{Techie Club}{Georgian Heights Elementary, Columbus, OH}{2014--2015}
+\item\trio{A Call to College}{Newark Elementary Schools, Newark, OH}{2012--2013}
 \end{smenumerate}
 
 %***************************************************************************************************
@@ -333,9 +415,9 @@ and online services that still list my contributions on their sites using my
 
 \section{Teaching}
 \begin{smenumerate}
-\item F22, F23, W24. S25. UC Santa Cruz. CSE 231---Advanced Operating Systems.
-\item S22, W23, F24. Winter 2025. UC Santa Cruz. CSE 130---Introduction to Computer Systems.
-\item S24. UC Santa Cruz. CSE 134---Embedded Operating Systems.
+\item\reitem{F21, F22, W24, S25, S26}{\textbf{CSE 231---Advanced Operating Systems}. UC Santa Cruz}
+\item\reitem{S22, W23, F23, W25, F25}{\textbf{CSE 130---Principles of Computer Systems Design}. UC Santa Cruz}
+\item\reitem{S24}{\textbf{CSE 134---Embedded Operating Systems}. UC Santa Cruz}
 \end{smenumerate}
 
 %**************************************************************************************************
@@ -343,13 +425,14 @@ and online services that still list my contributions on their sites using my
 %***************************************************************************************************
 \section{Professional Experience}
 \begin{smenumerate}
-\item\trio{Assistant Professor}{ University of California, Santa Cruz, Santa Cruz, CA.}{(Jul 2021--Present)}
+\item\trio{Research Scientist}{Meta, Inc.}{Apr 2026--Present}
+\item\trio{Assistant Professor}{University of California, Santa Cruz, Santa Cruz, CA.}{Jul 2021--Present}
 \item\trio{Graduate Student}{Advisor: Dr.\ Jason Flinn and Dr.\ Baris Kasikci,
-  University of Michigan, Ann Arbor, MI}{(Sep 2015--Sep 2021)}
+  University of Michigan, Ann Arbor, MI}{Sep 2015--Sep 2021}
 \item\trio{Research Intern}{Mentor: Dr.\ Suman Nath, Microsoft Corp.,
-  Redmond, WA}{(May 2017--Aug 2017)}
+  Redmond, WA}{May 2017--Aug 2017}
 \item\trio{Software Development Engineer}{International Business Machines (IBM),
-  Dublin, OH}{(Jun 2014--Aug 2015)}
+  Dublin, OH}{Jun 2014--Aug 2015}
 %\item\trio{Research Assistant in Online Algorithms}{Mentor: Dr.\ Jessen Havill,
 %  Denison University, Granville, OH}{(Aug 2013--May 2014)\\(May 2012--Aug 2012)}
 %\item\trio{Software Development Engineering Intern}{International Business
@@ -357,4 +440,3 @@ and online services that still list my contributions on their sites using my
 \end{smenumerate}
 
 \end{document}
-
